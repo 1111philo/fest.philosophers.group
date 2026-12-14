@@ -2015,6 +2015,8 @@ body,
   color: #fff;
   text-align: center;
 }
+/* A surplus reads as good news, not a warning - same block, teal instead of red. */
+.net-result.net-result-positive { background-color: var(--teal); color: #1a1a1a; }
 .net-result-num {
   font-family: var(--font-display);
   font-weight: 900;

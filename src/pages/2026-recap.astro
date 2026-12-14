@@ -10,9 +10,9 @@ const image = SITE_IMAGE.url;
 
 const STATS = [
   { num: '153', label: 'Attendees' },
-  { num: '$9,126', label: 'Gross Revenue' },
-  { num: '$8,952', label: 'Expenses' },
-  { num: '–$2', label: 'Net Result' },
+  { num: '$20,126', label: 'Gross Revenue' },
+  { num: '$9,208', label: 'Expenses' },
+  { num: '$10,742', label: 'Net Result' },
 ];
 
 const REVENUE = [
@@ -21,6 +21,7 @@ const REVENUE = [
   { label: 'Donations — embedded at checkout (8 gifts)', amount: '$153.11' },
   { label: 'Sponsorship — Excella, Exhibiting Sponsor', amount: '$2,222.00' },
   { label: 'Sponsorship — Madeline Kawanaka, Exhibiting Sponsor (paid outside Stripe)', amount: '$1,500.00' },
+  { label: 'Sponsorship — Automattic (paid outside Stripe)', amount: '$11,000.00' },
   { label: 'New Orleans AI Education Fund — ticket price reimbursement for 20 education-promo registrants', amount: '$1,100.00' },
   { label: 'Stripe processing fees', amount: '–$175.48' },
 ];
@@ -67,7 +68,7 @@ const DAYS = [
 ];
 
 const EXPENSES = [
-  { label: 'Jazz Museum', amount: '$1,500.00', unpaid: true },
+  { label: 'Jazz Museum', amount: '$1,500.00' },
   { label: 'Running the fest (Phil)', amount: '$1,000.00' },
   { label: '11/12 NOAI Pizza', amount: '$155.00' },
   { label: 'Organizing (Joseph)', amount: '$500.00' },
@@ -84,14 +85,16 @@ const EXPENSES = [
   { label: 'NOAI tambourines (Amazon)', amount: '$86.68' },
   { label: 'Hard drive (Amazon)', amount: '$131.69' },
   { label: 'NOAI name tags (Amazon)', amount: '$9.87' },
-  { label: 'Latoya', amount: 'TBA', excluded: true },
+  { label: 'Latoya', amount: '$0.00', declined: true },
   { label: 'Sign making (Baylee)', amount: '$222.22' },
   { label: 'Photography (Sam)', amount: '$500.00' },
   { label: 'R Bar bar tab', amount: '$269.00' },
   { label: 'Musicians', amount: '$300.00' },
   { label: 'Car rental', amount: '$570.74' },
   { label: 'Lyft', amount: '$22.91' },
-  { label: 'Claude Annual', amount: '$316.08', unpaid: true },
+  { label: 'Amanda Gill Travel', amount: '$96.70' },
+  { label: 'Henry Perkins Travel', amount: '$422.81' },
+  { label: 'Claude cost', amount: '$52.68' },
   { label: 'Website (Jetpack)', amount: '$348.00' },
   { label: 'NOAI domain name', amount: '$16.90' },
   { label: 'NOAI AI Leaders Lunch', amount: '$158.86' },
@@ -99,7 +102,7 @@ const EXPENSES = [
   { label: 'Nov NOAI Newsletter', amount: '$25.20' },
   { label: 'Oct NOAI Newsletter', amount: '$42.30' },
   { label: 'Sep NOAI Newsletter', amount: '$42.30' },
-  { label: 'Workshop leader payout (25 signups × $22, 3 paid workshops — the rest donated their payout)', amount: '$550.00', unpaid: true },
+  { label: 'Workshop leader payout (25 signups × $22, 3 paid workshops — the rest donated their payout)', amount: '$550.00' },
 ];
 ---
 <PageLayout title={title} description={description} canonical={canonical} image={image} current="recap">
@@ -145,7 +148,7 @@ const EXPENSES = [
     <p class="section-index" aria-hidden="true">02</p>
     <div class="swiss-split-body">
       <h2 class="page-section-heading" id="recap-revenue">Revenue</h2>
-      <p class="page-lede">Gross $9,125.88 &middot; Net $8,950.40 after fees.</p>
+      <p class="page-lede">Gross $20,125.88 &middot; Net $19,950.40 after fees.</p>
       <ul class="ledger-list">
         {REVENUE.map((r) => (
           <li class="ledger-row">
@@ -155,7 +158,7 @@ const EXPENSES = [
         ))}
         <li class="ledger-total">
           <span class="ledger-row-label">Net revenue</span>
-          <span class="ledger-row-amount">$8,950.40</span>
+          <span class="ledger-row-amount">$19,950.40</span>
         </li>
       </ul>
       <p class="page-note">
@@ -225,31 +228,31 @@ const EXPENSES = [
     <p class="section-index" aria-hidden="true">06</p>
     <div class="swiss-split-body">
       <h2 class="page-section-heading" id="recap-expenses">Expenses</h2>
-      <p class="page-lede">$8,951.92 total.</p>
+      <p class="page-lede">$9,208.03 total.</p>
       <ul class="ledger-list">
         {EXPENSES.map((e) => (
           <li class="ledger-row">
             <span class="ledger-row-label">
               {e.label}
               {e.unpaid && <span class="ledger-row-flag">Not yet paid</span>}
-              {e.excluded && <span class="ledger-row-flag">Excluded from totals</span>}
+              {e.declined && <span class="ledger-row-flag">Declined payment</span>}
             </span>
             <span class="ledger-row-amount">{e.amount}</span>
           </li>
         ))}
         <li class="ledger-total">
           <span class="ledger-row-label">Total expenses</span>
-          <span class="ledger-row-amount">$8,951.92</span>
+          <span class="ledger-row-amount">$9,208.03</span>
         </li>
       </ul>
       <p class="page-note">
-        Not yet paid &mdash; $2,366.08 outstanding (Jazz Museum, Claude Annual, Workshop leader payout). Latoya still TBA.
+        Everything above is now paid. Latoya declined payment for her work &mdash; thank you, Latoya.
       </p>
     </div>
   </section>
 
-  <div class="net-result">
-    <p class="net-result-num">&ndash;$1.52</p>
+  <div class="net-result net-result-positive">
+    <p class="net-result-num">$10,742.37</p>
     <p class="net-result-label">Net (revenue &minus; expenses)</p>
   </div>
 
